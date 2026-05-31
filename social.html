@@ -123,11 +123,6 @@
     <button onclick="editarPost(this)">
         ✏️ Editar
     </button>
-
-    <button onclick="eliminarPost(this)">
-        🗑️ Eliminar
-    </button>
-
 </div>
             </article>
            <article class="post recientes">
@@ -157,11 +152,6 @@
     <button onclick="editarPost(this)">
         ✏️ Editar
     </button>
-
-    <button onclick="eliminarPost(this)">
-        🗑️ Eliminar
-    </button>
-
 </div>
             </article>
                <article class="post recientes">
@@ -193,11 +183,6 @@
     <button onclick="editarPost(this)">
         ✏️ Editar
     </button>
-
-    <button onclick="eliminarPost(this)">
-        🗑️ Eliminar
-    </button>
-
 </div>
             </article>
             <article class="post recientes">
@@ -227,11 +212,6 @@
     <button onclick="editarPost(this)">
         ✏️ Editar
     </button>
-
-    <button onclick="eliminarPost(this)">
-        🗑️ Eliminar
-    </button>
-
 </div>
             </article>
 
@@ -281,11 +261,6 @@
     <button onclick="editarPost(this)">
         ✏️ Editar
     </button>
-
-    <button onclick="eliminarPost(this)">
-        🗑️ Eliminar
-    </button>
-
 </div>
             </article>
             <article class="post populares">
@@ -317,11 +292,6 @@
     <button onclick="editarPost(this)">
         ✏️ Editar
     </button>
-
-    <button onclick="eliminarPost(this)">
-        🗑️ Eliminar
-    </button>
-
 </div>
             </article>
             <article class="post populares">
@@ -351,11 +321,6 @@
     <button onclick="editarPost(this)">
         ✏️ Editar
     </button>
-
-    <button onclick="eliminarPost(this)">
-        🗑️ Eliminar
-    </button>
-
 </div>
             </article>
 
@@ -403,11 +368,6 @@
     <button onclick="editarPost(this)">
         ✏️ Editar
     </button>
-
-    <button onclick="eliminarPost(this)">
-        🗑️ Eliminar
-    </button>
-
 </div>
             </article>
             <article class="post siguiendo">
@@ -437,11 +397,6 @@
     <button onclick="editarPost(this)">
         ✏️ Editar
     </button>
-
-    <button onclick="eliminarPost(this)">
-        🗑️ Eliminar
-    </button>
-
 </div>
             </article>
             <article class="post siguiendo">
@@ -534,16 +489,15 @@ function repostear(boton){
 
     contador.textContent = numero + 1;
 }
-
-</script>
-<script>
-    // EDITAR POST
 function editarPost(boton){
 
+    // Obtener el post donde se dio clic
     let post = boton.closest(".post");
 
+    // Buscar todos los párrafos
     let parrafos = post.querySelectorAll("p");
 
+    // El contenido del post suele ser el segundo párrafo
     if(parrafos.length > 1){
 
         let contenido = parrafos[1];
@@ -554,41 +508,9 @@ function editarPost(boton){
         );
 
         if(nuevoTexto !== null && nuevoTexto.trim() !== ""){
+
             contenido.textContent = nuevoTexto;
         }
-    }
-
-    let imagen = post.querySelector("img");
-
-    if(imagen){
-
-        let cambiarImagen = confirm(
-            "¿Desea cambiar la imagen?"
-        );
-
-        if(cambiarImagen){
-
-            let nuevaImagen = prompt(
-                "Ingrese la nueva URL de la imagen:",
-                imagen.src
-            );
-
-            if(nuevaImagen !== null && nuevaImagen.trim() !== ""){
-                imagen.src = nuevaImagen;
-            }
-        }
-    }
-}
-
-
-// ELIMINAR POST
-function eliminarPost(boton){
-
-    if(confirm("¿Seguro que desea eliminar esta publicación?")){
-
-        let post = boton.closest(".post");
-
-        post.remove();
     }
 }
 </script>
