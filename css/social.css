@@ -4,6 +4,7 @@ body {
   margin: 0;
   padding-bottom: 50px;
 }
+
 /* Navbar */
 .navbar {
   background: #ed3c3c;
@@ -13,26 +14,31 @@ body {
   align-items: center;
   color: white;
 }
+
 .logo {
   font-size: 24px;
   font-weight: bold;
 }
+
 .nav-links {
   display: flex;
   gap: 20px;
   align-items: center;
   margin-left: auto;
 }
+
 .nav-links a {
   color: white;
   text-decoration: none;
 }
+
 .icon-btn {
   background: none;
   border: none;
   color: white;
   cursor: pointer;
 }
+
 .container {
   max-width: 850px;
   margin: 40px auto;
@@ -54,6 +60,7 @@ h1 {
   border-radius: 10px;
   margin-bottom: 20px;
 }
+
 .avatar {
   width: 48px;
   height: 48px;
@@ -65,6 +72,7 @@ h1 {
   justify-content: center;
   font-weight: bold;
 }
+
 textarea {
   flex: 1;
   border: 1px solid #ccc;
@@ -78,6 +86,7 @@ textarea {
   gap: 15px;
   margin-bottom: 30px;
 }
+
 .filter-btn {
   padding: 10px 20px;
   border: 1px solid #000;
@@ -93,12 +102,14 @@ textarea {
   border-radius: 10px;
   margin-bottom: 25px;
 }
+
 .post-header {
   display: flex;
   align-items: center;
   gap: 15px;
   margin-bottom: 15px;
 }
+
 .post img {
   width: 100%;
   border-radius: 10px;
@@ -107,4 +118,49 @@ textarea {
 
 .user-am {
   background: #be45c4;
+}
+
+/* Botones de acciones */
+.post-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+  flex-wrap: wrap;
+}
+
+.post-actions button {
+  padding: 8px 15px;
+  border: 1px solid #000;
+  background: white;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.post-actions button:hover {
+  transform: scale(1.03);
+}
+
+/* Like activo */
+.liked {
+  background-color: #0b57d0;
+  color: white;
+  border: 1px solid #0b57d0;
+}
+
+/* Repost activo */
+.reposted {
+  background-color: #0b57d0;
+  color: white;
+  border: 1px solid #0b57d0;
+}
+
+.btn-editar{
+  background:#f4b400;
+  color:white;
+}
+
+.btn-eliminar{
+  background:#d93025;
+  color:white;
 }
