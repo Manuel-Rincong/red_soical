@@ -24,13 +24,20 @@
         <section id="perfil" class="profile-section">
             <div class="profile-card" style="position: relative;">
                 <div class="profile-header">
-                    <div class="profile-avatar">MG</div>
+                    <div style="text-align: center;">
+                        <div class="profile-avatar" id="user-avatar-main" style="overflow: hidden; display: flex; align-items: center; justify-content: center;">MG</div>
+                        
+                        <a href="#" id="link-cambiar-foto" style="display: block; margin-top: 8px; font-size: 0.82rem; color: #e52427; text-decoration: none; font-weight: 600;">Cambiar foto</a>
+                        
+                        <input type="file" id="user-input-foto" accept="image/*" style="display: none;">
+                    </div>
+                    
                     <div class="profile-user-info">
                         <h1 class="user-name">María González</h1>
                         <p class="user-email">maria.gonzalez@unilibre.edu.co</p>
                         <p class="user-phone">+34 612 345 678</p>
                     </div>
-                </div>
+                    </div>
                 
                 <div class="info-field" style="margin-top: 15px;">
                     <strong>Biografía</strong>
@@ -63,6 +70,7 @@
                             <span class="setting-title">Notificaciones por email</span>
                             <span class="setting-desc">Recibe actualizaciones</span>
                         </div>
+                        <div id="user-btn-notificaciones" style="cursor: pointer; width: 52px; height: 26px; border: 2px solid #000; border-radius: 4px; transition: all 0.2s; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: bold; background-color: #ffffff; color: #000000;">NO</div>
                     </div>
 
                     <div class="setting-row">
@@ -70,8 +78,10 @@
                             <span class="setting-title">Perfil público</span>
                             <span class="setting-desc">Visible para otros usuarios</span>
                         </div>
+                        <div id="user-btn-perfil-publico" style="cursor: pointer; width: 52px; height: 26px; border: 2px solid #000; border-radius: 4px; transition: all 0.2s; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: bold; background-color: #ffffff; color: #000000;">NO</div>
                     </div>
-                    <a href="index.html" class="btn-secondary" style="text-decoration: none; display: inline-block; text-align: center; width: 100%; background: red; color: white; padding: 12px; border-radius: 10px;">Cerrar sesión</a>
+                    
+                    <a href="index.html" class="btn-secondary" style="text-decoration: none; display: inline-block; text-align: center; width: 100%; background: red; color: white; padding: 12px; border-radius: 10px; margin-top: 25px; font-weight: bold;">Cerrar sesión</a>
                 </div>
             </div>
 
@@ -79,7 +89,7 @@
                 <h2>Actividad reciente</h2>
                 <div class="activity-item">
                     <span>Actualizaste tu perfil</span>
-                    <span class="field-label">Hace 2 horas</span>
+                    <span class="field-label">Hace 2 hours</span>
                 </div>
                 <div class="activity-item">
                     <span>Cambiaste tu contraseña</span>
@@ -93,5 +103,7 @@
         </section>
 
     </main>
+
+    <script src="js/perfil-usuario.js"></script>
 </body>
 </html>

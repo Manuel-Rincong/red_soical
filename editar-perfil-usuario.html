@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta charset="utf-8" />
+    <title>LIBRE CONECT - Perfil</title>
+    <link rel="stylesheet" href="css/perfil.css">
+</head>
+<body>
+    
+    <header class="navbar">
+        <div class="logo">LIBRE CONECT</div>
+        <nav class="nav-links">
+            <a href="home.html">Inicio</a>
+            <a href="social.html">Red Social</a>
+            <a href="noticias.html">Noticias</a>
+            <a href="preguntas.html" class="icon-btn"> FAQ </a>
+            <a href="perfil.html" class="icon-btn">👤</a>
+        </nav>
+    </header>
+
+    <main class="app-main-content">
+        
+        <section id="perfil" class="profile-section">
+            <div class="profile-card" style="position: relative;">
+                <div class="profile-header">
+                    <div style="text-align: center;">
+                        <div class="profile-avatar" id="user-avatar-main">MG</div>
+                        <a href="cambiar-foto-usuario.html" style="display: block; margin-top: 8px; font-size: 0.82rem; color: #e52427; text-decoration: none; font-weight: 600;">Cambiar foto</a>
+                    </div>
+                    
+                    <div class="profile-user-info">
+                        <h1 class="user-name">María González</h1>
+                        <p class="user-email">maria.gonzalez@unilibre.edu.co</p>
+                        <p class="user-phone">+34 612 345 678</p>
+                    </div>
+                    <a href="editar-perfil-usuario.html" class="btn" style="text-decoration: none; position: absolute; top: 20px; right: 20px; background: #e0e0e0; color: #333; padding: 8px 15px; border-radius: 5px; font-weight: bold;">Editar perfil</a>
+                </div>
+                
+                <div class="info-field" style="margin-top: 15px;">
+                    <strong>Biografía</strong>
+                    <p style="margin-top: 5px;">Estudiante de ingeniería en sistemas.</p>
+                </div>
+            </div>
+
+            <div class="profile-details">
+                <div class="info-block">
+                    <h2>Información personal</h2>
+                    <div class="info-field">
+                        <span class="field-label">Nombre completo</span>
+                        <span class="field-value">María González</span>
+                    </div>
+                    <div class="info-field">
+                        <span class="field-label">Correo electrónico</span>
+                        <span class="field-value">maria.gonzalez@unilibre.edu.co</span>
+                    </div>
+                    <div class="info-field">
+                        <span class="field-label">Teléfono</span>
+                        <span class="field-value">+34 612 345 678</span>
+                    </div>
+                </div>
+
+                <div class="info-block">
+                    <h2>Configuración de cuenta</h2>
+
+                    <div class="setting-row">
+                        <div class="setting-text">
+                            <span class="setting-title">Notificaciones por email</span>
+                            <span class="setting-desc">Recibe actualizaciones</span>
+                        </div>
+                        <div id="user-btn-notificaciones" style="cursor: pointer; width: 52px; height: 26px; border: 2px solid #000; border-radius: 4px; transition: all 0.2s; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: bold; background-color: #ffffff; color: #000000;">NO</div>
+                    </div>
+
+                    <div class="setting-row">
+                        <div class="setting-text">
+                            <span class="setting-title">Perfil público</span>
+                            <span class="setting-desc">Visible para otros usuarios</span>
+                        </div>
+                        <div id="user-btn-perfil-publico" style="cursor: pointer; width: 52px; height: 26px; border: 2px solid #000; border-radius: 4px; transition: all 0.2s; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: bold; background-color: #ffffff; color: #000000;">NO</div>
+                    </div>
+                    
+                    <a href="index.html" class="btn-secondary" style="text-decoration: none; display: inline-block; text-align: center; width: 100%; background: red; color: white; padding: 12px; border-radius: 10px; margin-top: 25px; font-weight: bold;">Cerrar sesión</a>
+                </div>
+            </div>
+
+            <div class="profile-activity">
+                <h2>Actividad reciente</h2>
+                <div class="activity-item">
+                    <span>Actualizaste tu perfil</span>
+                    <span class="field-label">Hace 2 horas</span>
+                </div>
+                <div class="activity-item">
+                    <span>Cambiaste tu contraseña</span>
+                    <span class="field-label">Hace 3 días</span>
+                </div>
+                <div class="activity-item">
+                    <span>Iniciaste sesión desde un nuevo dispositivo</span>
+                    <span class="field-label">Hace 1 semana</span>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="js/perfil-usuario.js"></script>
+</body>
+</html>
