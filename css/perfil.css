@@ -183,16 +183,9 @@ body {
     margin-bottom: 25px;
 }
 
+/* El pseudo-elemento anterior se desactiva para no duplicar los botones */
 .setting-row::after {
-    content: '';
-    display: block;
-    width: 42px;
-    height: 22px;
-    background-color: #222222;
-    border: 2px solid #222222;
-    position: relative;
-    border-radius: 2px;
-    cursor: pointer;
+    display: none !important;
 }
 
 .setting-text {
