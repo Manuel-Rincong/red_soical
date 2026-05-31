@@ -44,36 +44,440 @@
 
         <!-- Filtros -->
         <div class="filters">
-            <button class="filter-btn active">Recientes</button>
-            <button class="filter-btn">Populares</button>
-            <button class="filter-btn">Siguiendo</button>
+
+<button class="filter-btn active" onclick="mostrarSeccion('recientes', this)">
+    Recientes
+</button>
+
+<button class="filter-btn" onclick="mostrarSeccion('populares', this)">
+    Populares
+</button>
+
+<button class="filter-btn" onclick="mostrarSeccion('siguiendo', this)">
+    Siguiendo
+</button>
+
         </div>
 
         <!-- Feed -->
         <section id="main-feed" class="feed">
 
-            <article class="post">
+            <!-- RECIENTES -->
+            <article class="post recientes">
 
                 <div class="post-header">
 
                     <div class="avatar user-am">AM</div>
 
                     <div>
-                        <strong>Ana Martínez</strong>
-                        <p>Estudiante • Hace 2 horas</p>
+                        <strong>Camilo Guzman</strong>
+                        <p>Hace 10 minutos</p>
+                    </div>
+
+                </div>
+
+                <p>Nuevo evento universitario esta semana.</p>
+                  <img src="https://www.unilibre.edu.co/wp-content/uploads/2026/05/EL-MUNDIAL-DE-LAS-APUESTAS-MAYO-22-DE-2026-1024x683.webp" alt="Post">
+<div class="post-actions">
+
+    <button onclick="darLike(this)">
+        ❤️ Like <span>0</span>
+    </button>
+
+    <button onclick="repostear(this)">
+        🔁 Repost <span>0</span>
+    </button>
+
+    <button onclick="editarPost(this)">
+        ✏️ Editar
+    </button>
+</div>
+            </article>
+           <article class="post recientes">
+
+                <div class="post-header">
+
+                    <div class="avatar user-am">AM</div>
+
+                    <div>
+                        <strong>Andrea Torres</strong>
+                        <p>Hace 15 minutos</p>
+                    </div>
+
+                </div>
+
+                <p>Si vieron los cambios que estan haciendo en la universidad?, estan buenisimos.</p>
+              <div class="post-actions">
+
+    <button onclick="darLike(this)">
+        ❤️ Like <span>0</span>
+    </button>
+
+    <button onclick="repostear(this)">
+        🔁 Repost <span>0</span>
+    </button>
+
+    <button onclick="editarPost(this)">
+        ✏️ Editar
+    </button>
+</div>
+            </article>
+               <article class="post recientes">
+
+                <div class="post-header">
+
+                    <div class="avatar user-am">AM</div>
+
+                    <div>
+                        <strong>Manuel Rodriguez</strong>
+                        <p>Hace 5 minutos</p>
+                    </div>
+
+                </div>
+
+                <p>Me encanto la semana unilibrista, muy bonita.</p>
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQhtHpIhwQnDenAGmGfJ2-i4E_e-S3XUwb7gQ&s" alt="Post">
+                   
+              <div class="post-actions">
+
+    <button onclick="darLike(this)">
+        ❤️ Like <span>0</span>
+    </button>
+
+    <button onclick="repostear(this)">
+        🔁 Repost <span>0</span>
+    </button>
+
+    <button onclick="editarPost(this)">
+        ✏️ Editar
+    </button>
+</div>
+            </article>
+            <article class="post recientes">
+
+                <div class="post-header">
+
+                    <div class="avatar user-am">AM</div>
+
+                    <div>
+                        <strong>Santiago Lopez</strong>
+                        <p>Hace 3 minutos</p>
+                    </div>
+
+                </div>
+
+                <p>Me pareceria super espectacular si se hacen torneos interuniversitarios de manera mas seguida.</p>
+               <div class="post-actions">
+
+    <button onclick="darLike(this)">
+        ❤️ Like <span>0</span>
+    </button>
+
+    <button onclick="repostear(this)">
+        🔁 Repost <span>0</span>
+    </button>
+
+    <button onclick="editarPost(this)">
+        ✏️ Editar
+    </button>
+</div>
+            </article>
+
+            <!-- POPULARES -->
+            <article class="post populares">
+
+                <div class="post-header">
+
+                    <div class="avatar user-am">AM</div>
+
+                    <div>
+                        <strong>Ana Alarcon</strong>
+                        <p>Hace 2 horas</p>
                     </div>
 
                 </div>
 
                 <p>¡Excelente seminario sobre IA! Muy recomendado.</p>
 
-                <img src="https://placehold.co/481x256" alt="Post">
+                <img src="https://www.unilibre.edu.co/wp-content/uploads/2025/02/Seminario-Marketing-Inteligente.webp" alt="Post">
 
             </article>
+           <article class="post populares">
 
+                <div class="post-header">
+
+                    <div class="avatar user-am">AM</div>
+
+                    <div>
+                        <strong>Matias Moreno</strong>
+                        <p>Hace 4 dias</p>
+                    </div>
+
+                </div>
+
+                <p>Chicos no creen que este corte está muy pesado?.</p>
+             <div class="post-actions">
+
+    <button onclick="darLike(this)">
+        ❤️ Like <span>0</span>
+    </button>
+
+    <button onclick="repostear(this)">
+        🔁 Repost <span>0</span>
+    </button>
+
+    <button onclick="editarPost(this)">
+        ✏️ Editar
+    </button>
+</div>
+            </article>
+            <article class="post populares">
+
+                <div class="post-header">
+
+                    <div class="avatar user-am">AM</div>
+
+                    <div>
+                        <strong>Andrea Torres</strong>
+                        <p>Hace 15 horas</p>
+                    </div>
+
+                </div>
+
+                <p>Los invitamos al nuevo evento internacional.</p>
+                <img src="https://www.unilibre.edu.co/wp-content/uploads/2025/09/evento-socorro-2025-1024x831.jpg" alt="Post">
+
+      <div class="post-actions">
+
+    <button onclick="darLike(this)">
+        ❤️ Like <span>0</span>
+    </button>
+
+    <button onclick="repostear(this)">
+        🔁 Repost <span>0</span>
+    </button>
+
+    <button onclick="editarPost(this)">
+        ✏️ Editar
+    </button>
+</div>
+            </article>
+            <article class="post populares">
+
+                <div class="post-header">
+
+                    <div class="avatar user-am">AM</div>
+
+                    <div>
+                        <strong>ernesto velasquez</strong>
+                        <p>Hace 4 horas</p>
+                    </div>
+
+                </div>
+
+                <p>De casualidad alguien sabe de Cálculo?, nesesito ayudaaaa😭😭😭 .</p>
+             <div class="post-actions">
+
+    <button onclick="darLike(this)">
+        ❤️ Like <span>0</span>
+    </button>
+
+    <button onclick="repostear(this)">
+        🔁 Repost <span>0</span>
+    </button>
+
+    <button onclick="editarPost(this)">
+        ✏️ Editar
+    </button>
+</div>
+            </article>
+
+            <!-- SIGUIENDO -->
+            <article class="post siguiendo">
+
+                <div class="post-header">
+
+                    <div class="avatar user-am">CR</div>
+
+                    <div>
+                        <strong>Carlos Ruiz</strong>
+                        <p>Hace 1 hora</p>
+                    </div>
+
+                </div>
+
+                <p>Ya terminé el proyecto de programación 😎</p>
+
+            </article>
+             <article class="post siguiendo">
+
+                <div class="post-header">
+
+                    <div class="avatar user-am">CR</div>
+
+                    <div>
+                        <strong>Thomas Duran</strong>
+                        <p>Hace 3 hora</p>
+                    </div>
+
+                </div>
+
+                <p>Estoy contento porque pase el parcial de diseño.</p>
+<div class="post-actions">
+
+    <button onclick="darLike(this)">
+        ❤️ Like <span>0</span>
+    </button>
+
+    <button onclick="repostear(this)">
+        🔁 Repost <span>0</span>
+    </button>
+
+    <button onclick="editarPost(this)">
+        ✏️ Editar
+    </button>
+</div>
+            </article>
+            <article class="post siguiendo">
+
+                <div class="post-header">
+
+                    <div class="avatar user-am">CR</div>
+
+                    <div>
+                        <strong>juan vargas</strong>
+                        <p>Hace 7 horas</p>
+                    </div>
+
+                </div>
+
+                <p>Impresionante ver el juego de la final de futbol 8 de la uiversidad</p>
+<div class="post-actions">
+
+    <button onclick="darLike(this)">
+        ❤️ Like <span>0</span>
+    </button>
+
+    <button onclick="repostear(this)">
+        🔁 Repost <span>0</span>
+    </button>
+
+    <button onclick="editarPost(this)">
+        ✏️ Editar
+    </button>
+</div>
+            </article>
+            <article class="post siguiendo">
+
+                <div class="post-header">
+
+                    <div class="avatar user-am">CR</div>
+
+                    <div>
+                        <strong>sebastian gutierrez</strong>
+                        <p>Hace 4 horas</p>
+                    </div>
+
+                </div>
+
+                <p>invitados todos al evento de derecho, no falten.</p>
+                <img src="https://www.unilibre.edu.co/wp-content/uploads/2026/05/Congreso-internacional-de-Derecho-Full.png" alt="Post">
+
+             <div class="post-actions">
+
+    <button onclick="darLike(this)">
+        ❤️ Like <span>0</span>
+    </button>
+
+    <button onclick="repostear(this)">
+        🔁 Repost <span>0</span>
+    </button>
+
+    <button onclick="editarPost(this)">
+        ✏️ Editar
+    </button>
+</div>
+            </article>
         </section>
 
     </main>
+
+    <script>
+
+function mostrarSeccion(tipo, boton){
+
+    // Oculta todos los posts
+    let posts = document.querySelectorAll(".post");
+
+    posts.forEach(post => {
+        post.style.display = "none";
+    });
+
+    // Mostrar los posts de la categoría
+    let categoria = document.querySelectorAll("." + tipo);
+
+    categoria.forEach(post => {
+        post.style.display = "block";
+    });
+
+    // Quitar active de botones
+    let botones = document.querySelectorAll(".filter-btn");
+
+    botones.forEach(btn => {
+        btn.classList.remove("active");
+    });
+
+    // Activar botón actual
+    boton.classList.add("active");
+}
+
+
+// LIKE
+function darLike(boton){
+
+    let contador = boton.querySelector("span");
+
+    let numero = parseInt(contador.textContent);
+
+    contador.textContent = numero + 1;
+}
+
+
+// REPOST
+function repostear(boton){
+
+    let contador = boton.querySelector("span");
+
+    let numero = parseInt(contador.textContent);
+
+    contador.textContent = numero + 1;
+}
+function editarPost(boton){
+
+    // Obtener el post donde se dio clic
+    let post = boton.closest(".post");
+
+    // Buscar todos los párrafos
+    let parrafos = post.querySelectorAll("p");
+
+    // El contenido del post suele ser el segundo párrafo
+    if(parrafos.length > 1){
+
+        let contenido = parrafos[1];
+
+        let nuevoTexto = prompt(
+            "Editar publicación:",
+            contenido.textContent
+        );
+
+        if(nuevoTexto !== null && nuevoTexto.trim() !== ""){
+
+            contenido.textContent = nuevoTexto;
+        }
+    }
+}
+</script>
+   
 
     <script src="social-admin.js"></script>
 
