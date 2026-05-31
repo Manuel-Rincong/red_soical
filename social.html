@@ -119,9 +119,9 @@
     <button onclick="repostear(this)">
         🔁 Repost <span style="display:none;">0</span>
     </button>
-    <button onclick="editarPost(this)">
-        ✏️ Editar
-    </button>
+<button class="btn-editar" onclick="editarPost(this)">✏️ Editar</button>
+
+<button class="btn-eliminar" onclick="eliminarPost(this)">🗑️ Eliminar</button>
 </div>
             </article>
            <article class="post recientes">
@@ -148,9 +148,9 @@
     <button onclick="repostear(this)">
         🔁 Repost <span style="display:none;">0</span>
     </button>
-    <button onclick="editarPost(this)">
-        ✏️ Editar
-    </button>
+  <button class="btn-editar" onclick="editarPost(this)">✏️ Editar</button>
+
+<button class="btn-eliminar" onclick="eliminarPost(this)">🗑️ Eliminar</button>
 </div>
             </article>
                <article class="post recientes">
@@ -178,9 +178,9 @@
     <button onclick="repostear(this)">
         🔁 Repost <span style="display:none;">0</span>
     </button>
-    <button onclick="editarPost(this)">
-        ✏️ Editar
-    </button>
+<button class="btn-editar" onclick="editarPost(this)">✏️ Editar</button>
+
+<button class="btn-eliminar" onclick="eliminarPost(this)">🗑️ Eliminar</button>
 </div>
             </article>
             <article class="post recientes">
@@ -207,9 +207,9 @@
         🔁 Repost <span style="display:none;">0</span>
     </button>
 
-    <button onclick="editarPost(this)">
-        ✏️ Editar
-    </button>
+<button class="btn-editar" onclick="editarPost(this)">✏️ Editar</button>
+
+<button class="btn-eliminar" onclick="eliminarPost(this)">🗑️ Eliminar</button>
 </div>
             </article>
 
@@ -255,9 +255,9 @@
     <button onclick="repostear(this)">
         🔁 Repost <span style="display:none;">0</span>
     </button>
-    <button onclick="editarPost(this)">
-        ✏️ Editar
-    </button>
+<button class="btn-editar" onclick="editarPost(this)">✏️ Editar</button>
+
+<button class="btn-eliminar" onclick="eliminarPost(this)">🗑️ Eliminar</button>
 </div>
             </article>
             <article class="post populares">
@@ -285,9 +285,9 @@
     <button onclick="repostear(this)">
         🔁 Repost <span style="display:none;">0</span>
     </button>
-    <button onclick="editarPost(this)">
-        ✏️ Editar
-    </button>
+<button class="btn-editar" onclick="editarPost(this)">✏️ Editar</button>
+
+<button class="btn-eliminar" onclick="eliminarPost(this)">🗑️ Eliminar</button>
 </div>
             </article>
             <article class="post populares">
@@ -314,9 +314,9 @@
         🔁 Repost <span style="display:none;">0</span>
     </button>
 
-    <button onclick="editarPost(this)">
-        ✏️ Editar
-    </button>
+<button class="btn-editar" onclick="editarPost(this)">✏️ Editar</button>
+
+<button class="btn-eliminar" onclick="eliminarPost(this)">🗑️ Eliminar</button>
 </div>
             </article>
 
@@ -361,9 +361,9 @@
         🔁 Repost <span style="display:none;">0</span>
     </button>
 
-    <button onclick="editarPost(this)">
-        ✏️ Editar
-    </button>
+<button class="btn-editar" onclick="editarPost(this)">✏️ Editar</button>
+
+<button class="btn-eliminar" onclick="eliminarPost(this)">🗑️ Eliminar</button>
 </div>
             </article>
             <article class="post siguiendo">
@@ -390,9 +390,9 @@
         🔁 Repost <span style="display:none;">0</span>
     </button>
 
-    <button onclick="editarPost(this)">
-        ✏️ Editar
-    </button>
+<button class="btn-editar" onclick="editarPost(this)">✏️ Editar</button>
+
+<button class="btn-eliminar" onclick="eliminarPost(this)">🗑️ Eliminar</button>
 </div>
             </article>
             <article class="post siguiendo">
@@ -422,9 +422,9 @@
     <button onclick="repostear(this)">
         🔁 Repost <span style="display:none;">0</span>
     </button>
-    <button onclick="editarPost(this)">
-        ✏️ Editar
-    </button>
+ <button class="btn-editar" onclick="editarPost(this)">✏️ Editar</button>
+
+<button class="btn-eliminar" onclick="eliminarPost(this)">🗑️ Eliminar</button>
 
 
 </div>
@@ -534,6 +534,19 @@ function editarPost(boton){
 
             contenido.textContent = nuevoTexto;
         }
+    }
+}
+        function eliminarPost(boton){
+
+    let confirmar = confirm(
+        "¿Seguro que deseas eliminar esta publicación?"
+    );
+
+    if(confirmar){
+
+        let post = boton.closest(".post");
+
+        post.remove();
     }
 }
 </script>
