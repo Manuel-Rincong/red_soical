@@ -6,151 +6,101 @@
   <title>Preguntas Frecuentes - LIBRE CONECT</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/meyer-reset/2.0/reset.min.css">
   <link rel="stylesheet" href="css/preguntas.css">
+  <style>
+    /* Estilo para que el botón activo resalte */
+    .tab-btn.active { background-color: #0b57d0 !important; color: white !important; }
+  </style>
 </head>
 <body>
   <header class="main-header">
     <div class="header-container">
       <a href="#" class="brand-logo">LIBRE CONECT</a>
       <nav class="navigation" aria-label="Navegación principal">
-       <a href="home.html">Inicio</a>
-            <a href="social.html">Red Social</a>
-            <a href="#">Noticias</a>
-            <a href="preguntas.html" class="icon-btn"> FAQ </a>
-            <button class="icon-btn">🔍</button>
-            <a href="perfil.html" class="icon-btn">👤</a>
-        <button class="icon-btn" type="button" aria-label="Notificaciones">
-          <img src="img/vector-3.svg" alt="" aria-hidden="true" />
-        </button>
-        <button class="icon-btn" type="button" aria-label="Perfil de usuario">
-          <img src="img/vector-13.svg" alt="" aria-hidden="true" />
-        </button>
+        <a href="home.html">Inicio</a>
+        <a href="social.html">Red Social</a>
+        <a href="noticias.html">Noticias</a>
+        <a href="preguntas.html" class="icon-btn"> FAQ </a>
+        <a href="perfil.html" class="icon-btn">👤</a>
+        <button class="icon-btn" type="button" aria-label="Notificaciones"><img src="img/vector-3.svg" alt="" aria-hidden="true" /></button>
+        <button class="icon-btn" type="button" aria-label="Perfil de usuario"><img src="img/vector-13.svg" alt="" aria-hidden="true" /></button>
       </nav>
     </div>
   </header>
 
   <main class="faq-layout">
     <section class="faq-section" aria-labelledby="faq-title">
-      
       <div class="faq-header">
         <h1 id="faq-title">Preguntas Frecuentes</h1>
         <p>Encuentra respuestas a las preguntas más comunes sobre LIBRE CONECT y la universidad.</p>
       </div>
 
-      <form class="search-form" role="search" aria-label="Buscar preguntas frecuentes">
-        <div class="search-wrapper">
-          <img class="search-icon" src="img/vector-2-3.svg" alt="" aria-hidden="true" />
-          <input id="faq-search" class="search-input" type="search" placeholder="Buscar preguntas..." aria-label="Buscar preguntas" />
-        </div>
-      </form>
-
       <div class="tab-filters" role="tablist" aria-label="Categorías de preguntas frecuentes">
-        <button class="tab-btn active" type="button" role="tab" aria-selected="true">Todas</button>
-        <button class="tab-btn" type="button" role="tab" aria-selected="false">Cuenta</button>
-        <button class="tab-btn" type="button" role="tab" aria-selected="false">Publicaciones</button>
-        <button class="tab-btn" type="button" role="tab" aria-selected="false">Noticias</button>
-        <button class="tab-btn" type="button" role="tab" aria-selected="false">Universidad</button>
+        <button class="tab-btn active" type="button">Todas</button>
+        <button class="tab-btn" type="button">Cuenta</button>
+        <button class="tab-btn" type="button">Publicaciones</button>
+        <button class="tab-btn" type="button">Noticias</button>
+        <button class="tab-btn" type="button">Universidad</button>
       </div>
 
       <div class="faq-accordion">
-        
-        <article class="faq-item">
-          <details open>
-            <summary>
-              <h2>¿Cómo puedo crear una cuenta en LIBRE CONECT?</h2>
-              <span class="arrow-icon"></span>
-            </summary>
-            <div class="faq-content">
-              <p>Para crear una cuenta en LIBRE CONECT, debes utilizar tu correo institucional universitario. Haz clic en "Registrarse", ingresa tu correo universitario y sigue las instrucciones que recibirás por email. Una vez verificada tu identidad, podrás acceder a todas las funciones de la plataforma.</p>
-            </div>
+        <article class="faq-item categoria-cuenta">
+          <details open><summary><h2>¿Cómo puedo crear una cuenta en LIBRE CONECT?</h2><span class="arrow-icon"></span></summary>
+            <div class="faq-content"><p>Para crear una cuenta en LIBRE CONECT, debes utilizar tu correo institucional universitario[cite: 6]. Haz clic en "Registrarse", ingresa tu correo universitario y sigue las instrucciones que recibirás por email[cite: 7]. Una vez verificada tu identidad, podrás acceder a todas las funciones de la plataforma[cite: 8].</p></div>
           </details>
         </article>
 
-        <article class="faq-item">
-          <details>
-            <summary>
-              <h2>¿Qué tipo de contenido puedo publicar en la red social?</h2>
-              <span class="arrow-icon"></span>
-            </summary>
-            <div class="faq-content">
-              <p>Puedes compartir contenido académico, eventos, grupos de estudio, proyectos de investigación y noticias relevantes para la comunidad estudiantil.</p>
-            </div>
+        <article class="faq-item categoria-publicaciones">
+          <details><summary><h2>¿Qué tipo de contenido puedo publicar en la red social?</h2><span class="arrow-icon"></span></summary>
+            <div class="faq-content"><p>Puedes compartir contenido académico, eventos, grupos de estudio, proyectos de investigación y noticias relevantes para la comunidad estudiantil[cite: 9].</p></div>
           </details>
         </article>
 
-        <article class="faq-item">
-          <details>
-            <summary>
-              <h2>¿Cómo puedo recibir notificaciones de noticias urgentes?</h2>
-              <span class="arrow-icon"></span>
-            </summary>
-            <div class="faq-content">
-              <p>Las alertas importantes se enviarán directamente a tu correo institucional y aparecerán reflejadas en la campana de notificaciones de la barra superior.</p>
-            </div>
+        <article class="faq-item categoria-noticias">
+          <details><summary><h2>¿Cómo puedo recibir notificaciones de noticias urgentes?</h2><span class="arrow-icon"></span></summary>
+            <div class="faq-content"><p>Las alertas importantes se enviarán directamente a tu correo institucional y aparecerán reflejadas en la campana de notificaciones de la barra superior[cite: 11].</p></div>
           </details>
         </article>
 
-        <article class="faq-item">
-          <details open>
-            <summary>
-              <h2>¿Los docentes y estudiantes tienen las mismas funcionalidades?</h2>
-              <span class="arrow-icon"></span>
-            </summary>
-            <div class="faq-content">
-              <p>Sí, tanto docentes como estudiantes pueden crear publicaciones, comentar, dar me gusta y participar en encuestas. Los docentes tienen acceso a funciones adicionales para compartir material académico y crear grupos de estudio.</p>
-            </div>
+        <article class="faq-item categoria-cuenta categoria-publicaciones">
+          <details open><summary><h2>¿Los docentes y estudiantes tienen las mismas funcionalidades?</h2><span class="arrow-icon"></span></summary>
+            <div class="faq-content"><p>Sí, tanto docentes y estudiantes pueden crear publicaciones, comentar, dar me gusta y participar en encuestas[cite: 12]. Los docentes tienen acceso a funciones adicionales para compartir material académico y crear grupos de estudio[cite: 13].</p></div>
           </details>
         </article>
 
-        <article class="faq-item">
-          <details>
-            <summary>
-              <h2>¿Puedo eliminar o editar mis publicaciones después de publicarlas?</h2>
-              <span class="arrow-icon"></span>
-            </summary>
-            <div class="faq-content">
-              <p>Sí, cada publicación cuenta con un menú de opciones donde podrás editar el texto o eliminarla definitivamente cuando lo consideres necesario.</p>
-            </div>
+        <article class="faq-item categoria-publicaciones">
+          <details><summary><h2>¿Puedo eliminar o editar mis publicaciones después de publicarlas?</h2><span class="arrow-icon"></span></summary>
+            <div class="faq-content"><p>Sí, cada publicación cuenta con un menú de opciones donde podrás editar el texto o eliminarla definitivamente cuando lo consideres necesario[cite: 14].</p></div>
           </details>
         </article>
 
-        <article class="faq-item">
-          <details>
-            <summary>
-              <h2>¿Cómo puedo contactar con la administración de la universidad?</h2>
-              <span class="arrow-icon"></span>
-            </summary>
-            <div class="faq-content">
-              <p>Puedes dirigirte a la sección de soporte técnico o usar los canales oficiales de atención al usuario provistos en el portal institucional.</p>
-            </div>
+        <article class="faq-item categoria-universidad">
+          <details><summary><h2>¿Cómo puedo contactar con la administración de la universidad?</h2><span class="arrow-icon"></span></summary>
+            <div class="faq-content"><p>Puedes dirigirte a la sección de soporte técnico o usar los canales oficiales de atención al usuario provistos en el portal institucional[cite: 16].</p></div>
           </details>
         </article>
 
-        <article class="faq-item">
-          <details>
-            <summary>
-              <h2>¿Cómo puedo revisar mis notas?</h2>
-              <span class="arrow-icon"></span>
-            </summary>
-            <div class="faq-content">
-              <p>La revisión de notas se realiza a través de la plataforma académica oficial enlazada directamente en tu perfil universitario.</p>
-            </div>
+        <article class="faq-item categoria-universidad">
+          <details><summary><h2>¿Cómo puedo revisar mis notas?</h2><span class="arrow-icon"></span></summary>
+            <div class="faq-content"><p>La revisión de notas se realiza a través de la plataforma académica oficial enlazada directamente en tu perfil universitario[cite: 17].</p></div>
           </details>
         </article>
-
       </div>
-
-      <aside class="support-card" aria-labelledby="support-title">
-        <img class="support-icon" src="img/icon-10.svg" alt="" aria-hidden="true" />
-        <h2 id="support-title">¿No encuentras lo que buscas?</h2>
-        <p>Nuestro equipo de soporte está listo para ayudarte con cualquier pregunta o problema que puedas tener.</p>
-        <button class="support-btn" type="button">
-          <img src="img/image.svg" alt="" aria-hidden="true" />
-          <span>Contactar Soporte</span>
-        </button>
-      </aside>
-
     </section>
   </main>
 
+  <script>
+    const filtros = document.querySelectorAll('.tab-btn');
+    const items = document.querySelectorAll('.faq-item');
+    filtros.forEach(boton => {
+        boton.addEventListener('click', () => {
+            filtros.forEach(b => b.classList.remove('active'));
+            boton.classList.add('active');
+            const cat = boton.textContent.toLowerCase();
+            items.forEach(item => {
+                item.style.display = (cat === 'todas' || item.classList.contains('categoria-' + cat)) ? 'block' : 'none';
+            });
+        });
+    });
+  </script>
 </body>
 </html>
