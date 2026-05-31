@@ -3,6 +3,56 @@
 <head>
     <meta charset="UTF-8">
     <link rel="stylesheet" href="css/social.css">
+    <style>
+        .filter-btn.active {
+            background-color: #0b57d0;
+            color: white;
+        }
+
+        .post {
+            display: none;
+            margin-top: 20px;
+            padding: 15px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+        }
+
+        .post.active-post {
+            display: block;
+        }
+
+        /* MOSTRAR RECIENTES AL INICIO */
+        .recientes {
+            display: block;
+        }
+
+        .populares,
+        .siguiendo {
+            display: none;
+        }
+
+        /* Estilo base para todos los botones de acción */
+        .post-actions button {
+            background-color: #f0f0f0;
+            /* Un color de fondo claro */
+            color: black;
+            /* Asegura que el texto sea siempre negro */
+            border: 1px solid #ccc;
+            padding: 5px 10px;
+            cursor: pointer;
+            border-radius: 5px;
+            margin-right: 5px;
+        }
+
+        /* Estilo específico para estados activos (como el Like o Repost) */
+        .post-actions button.liked,
+        .post-actions button.reposted {
+            background-color: #0b57d0;
+            /* Color azul al activar */
+            color: white;
+            /* Texto blanco solo cuando está activo para contrastar */
+        }
+    </style>
     <title>LIBRE CONECT - Red Social</title>
 </head>
 <body>
@@ -25,37 +75,30 @@
 
         <!-- Caja para crear post -->
         <section class="post-box">
-
             <div class="avatar">TU</div>
+            <textarea id="post-text" placeholder="¿Qué estás pensando?"></textarea>
 
-            <textarea 
-                id="post-text"
-                placeholder="¿Qué estás pensando?"
-            ></textarea>
+            <input type="file" id="image-upload" accept="image/*">
 
-            <button 
-                id="publish-btn"
-                class="filter-btn active"
-            >
+            <button id="publish-btn" class="filter-btn active" onclick="publicarPost()">
                 Publicar
             </button>
-
         </section>
 
         <!-- Filtros -->
         <div class="filters">
 
-<button class="filter-btn active" onclick="mostrarSeccion('recientes', this)">
-    Recientes
-</button>
+            <button class="filter-btn active" onclick="mostrarSeccion('recientes', this)">
+                Recientes
+            </button>
 
-<button class="filter-btn" onclick="mostrarSeccion('populares', this)">
-    Populares
-</button>
+            <button class="filter-btn" onclick="mostrarSeccion('populares', this)">
+                Populares
+            </button>
 
-<button class="filter-btn" onclick="mostrarSeccion('siguiendo', this)">
-    Siguiendo
-</button>
+            <button class="filter-btn" onclick="mostrarSeccion('siguiendo', this)">
+                Siguiendo
+            </button>
 
         </div>
 
@@ -77,26 +120,22 @@
                 </div>
 
                 <p>Nuevo evento universitario esta semana.</p>
-                  <img src="https://www.unilibre.edu.co/wp-content/uploads/2026/05/EL-MUNDIAL-DE-LAS-APUESTAS-MAYO-22-DE-2026-1024x683.webp" alt="Post">
-<div class="post-actions">
+                <img src="https://www.unilibre.edu.co/wp-content/uploads/2026/05/EL-MUNDIAL-DE-LAS-APUESTAS-MAYO-22-DE-2026-1024x683.webp"
+                    alt="Post">
+                <div class="post-actions">
 
-    <button onclick="darLike(this)">
-        ❤️ Like <span>0</span>
-    </button>
+                    <button onclick="darLike(this)">
+                        ❤️ Like <span style="display:none;">0</span>
+                    </button>
 
-    <button onclick="repostear(this)">
-        🔁 Repost <span>0</span>
-    </button>
+                    <button onclick="repostear(this)">
+                        🔁 Repost <span style="display:none;">0</span>
+                    </button>
 
-    <button onclick="editarPost(this)">
-        ✏️ Editar
-    </button>
-    <button onclick="eliminarPost(this)">
-        🗑️ Eliminar
-    </button>
-</div>
+                    <button class="btn-eliminar" onclick="eliminarPost(this)">🗑️ Eliminar</button>
+                </div>
             </article>
-           <article class="post recientes">
+            <article class="post recientes">
 
                 <div class="post-header">
 
@@ -110,25 +149,21 @@
                 </div>
 
                 <p>Si vieron los cambios que estan haciendo en la universidad?, estan buenisimos.</p>
-              <div class="post-actions">
 
-    <button onclick="darLike(this)">
-        ❤️ Like <span>0</span>
-    </button>
+                <div class="post-actions">
 
-    <button onclick="repostear(this)">
-        🔁 Repost <span>0</span>
-    </button>
+                    <button onclick="darLike(this)">
+                        ❤️ Like <span style="display:none;">0</span>
+                    </button>
 
-    <button onclick="editarPost(this)">
-        ✏️ Editar
-    </button>
-                  <button onclick="eliminarPost(this)">
-        🗑️ Eliminar
-    </button>
-</div>
+                    <button onclick="repostear(this)">
+                        🔁 Repost <span style="display:none;">0</span>
+                    </button>
+
+                    <button class="btn-eliminar" onclick="eliminarPost(this)">🗑️ Eliminar</button>
+                </div>
             </article>
-               <article class="post recientes">
+            <article class="post recientes">
 
                 <div class="post-header">
 
@@ -142,25 +177,21 @@
                 </div>
 
                 <p>Me encanto la semana unilibrista, muy bonita.</p>
-                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQhtHpIhwQnDenAGmGfJ2-i4E_e-S3XUwb7gQ&s" alt="Post">
-                   
-              <div class="post-actions">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQhtHpIhwQnDenAGmGfJ2-i4E_e-S3XUwb7gQ&s"
+                    alt="Post">
 
-    <button onclick="darLike(this)">
-        ❤️ Like <span>0</span>
-    </button>
+                <div class="post-actions">
 
-    <button onclick="repostear(this)">
-        🔁 Repost <span>0</span>
-    </button>
+                    <button onclick="darLike(this)">
+                        ❤️ Like <span style="display:none;">0</span>
+                    </button>
 
-    <button onclick="editarPost(this)">
-        ✏️ Editar
-    </button>
-                  <button onclick="eliminarPost(this)">
-        🗑️ Eliminar
-    </button>
-</div>
+                    <button onclick="repostear(this)">
+                        🔁 Repost <span style="display:none;">0</span>
+                    </button>
+
+                    <button class="btn-eliminar" onclick="eliminarPost(this)">🗑️ Eliminar</button>
+                </div>
             </article>
             <article class="post recientes">
 
@@ -176,23 +207,19 @@
                 </div>
 
                 <p>Me pareceria super espectacular si se hacen torneos interuniversitarios de manera mas seguida.</p>
-               <div class="post-actions">
+                <div class="post-actions">
 
-    <button onclick="darLike(this)">
-        ❤️ Like <span>0</span>
-    </button>
+                    <button onclick="darLike(this)">
+                        ❤️ Like <span style="display:none;">0</span>
+                    </button>
 
-    <button onclick="repostear(this)">
-        🔁 Repost <span>0</span>
-    </button>
+                    <button onclick="repostear(this)">
+                        🔁 Repost <span style="display:none;">0</span>
+                    </button>
 
-    <button onclick="editarPost(this)">
-        ✏️ Editar
-    </button>
-                   <button onclick="eliminarPost(this)">
-        🗑️ Eliminar
-    </button>
-</div>
+
+                    <button class="btn-eliminar" onclick="eliminarPost(this)">🗑️ Eliminar</button>
+                </div>
             </article>
 
             <!-- POPULARES -->
@@ -211,10 +238,11 @@
 
                 <p>¡Excelente seminario sobre IA! Muy recomendado.</p>
 
-                <img src="https://www.unilibre.edu.co/wp-content/uploads/2025/02/Seminario-Marketing-Inteligente.webp" alt="Post">
+                <img src="https://www.unilibre.edu.co/wp-content/uploads/2025/02/Seminario-Marketing-Inteligente.webp"
+                    alt="Post">
 
             </article>
-           <article class="post populares">
+            <article class="post populares">
 
                 <div class="post-header">
 
@@ -228,23 +256,18 @@
                 </div>
 
                 <p>Chicos no creen que este corte está muy pesado?.</p>
-             <div class="post-actions">
+                <div class="post-actions">
 
-    <button onclick="darLike(this)">
-        ❤️ Like <span>0</span>
-    </button>
+                    <button onclick="darLike(this)">
+                        ❤️ Like <span style="display:none;">0</span>
+                    </button>
 
-    <button onclick="repostear(this)">
-        🔁 Repost <span>0</span>
-    </button>
+                    <button onclick="repostear(this)">
+                        🔁 Repost <span style="display:none;">0</span>
+                    </button>
 
-    <button onclick="editarPost(this)">
-        ✏️ Editar
-    </button>
-                 <button onclick="eliminarPost(this)">
-        🗑️ Eliminar
-    </button>
-</div>
+                    <button class="btn-eliminar" onclick="eliminarPost(this)">🗑️ Eliminar</button>
+                </div>
             </article>
             <article class="post populares">
 
@@ -260,25 +283,21 @@
                 </div>
 
                 <p>Los invitamos al nuevo evento internacional.</p>
-                <img src="https://www.unilibre.edu.co/wp-content/uploads/2025/09/evento-socorro-2025-1024x831.jpg" alt="Post">
+                <img src="https://www.unilibre.edu.co/wp-content/uploads/2025/09/evento-socorro-2025-1024x831.jpg"
+                    alt="Post">
 
-      <div class="post-actions">
+                <div class="post-actions">
 
-    <button onclick="darLike(this)">
-        ❤️ Like <span>0</span>
-    </button>
+                    <button onclick="darLike(this)">
+                        ❤️ Like <span style="display:none;">0</span>
+                    </button>
 
-    <button onclick="repostear(this)">
-        🔁 Repost <span>0</span>
-    </button>
+                    <button onclick="repostear(this)">
+                        🔁 Repost <span style="display:none;">0</span>
+                    </button>
 
-    <button onclick="editarPost(this)">
-        ✏️ Editar
-    </button>
-          <button onclick="eliminarPost(this)">
-        🗑️ Eliminar
-    </button>
-</div>
+                    <button class="btn-eliminar" onclick="eliminarPost(this)">🗑️ Eliminar</button>
+                </div>
             </article>
             <article class="post populares">
 
@@ -294,23 +313,18 @@
                 </div>
 
                 <p>De casualidad alguien sabe de Cálculo?, nesesito ayudaaaa😭😭😭 .</p>
-             <div class="post-actions">
+                <div class="post-actions">
 
-    <button onclick="darLike(this)">
-        ❤️ Like <span>0</span>
-    </button>
+                    <button onclick="darLike(this)">
+                        ❤️ Like <span style="display:none;">0</span>
+                    </button>
 
-    <button onclick="repostear(this)">
-        🔁 Repost <span>0</span>
-    </button>
+                    <button onclick="repostear(this)">
+                        🔁 Repost <span style="display:none;">0</span>
+                    </button>
 
-    <button onclick="editarPost(this)">
-        ✏️ Editar
-    </button>
-                 <button onclick="eliminarPost(this)">
-        🗑️ Eliminar
-    </button>
-</div>
+                    <button class="btn-eliminar" onclick="eliminarPost(this)">🗑️ Eliminar</button>
+                </div>
             </article>
 
             <!-- SIGUIENDO -->
@@ -330,7 +344,7 @@
                 <p>Ya terminé el proyecto de programación 😎</p>
 
             </article>
-             <article class="post siguiendo">
+            <article class="post siguiendo">
 
                 <div class="post-header">
 
@@ -344,23 +358,18 @@
                 </div>
 
                 <p>Estoy contento porque pase el parcial de diseño.</p>
-<div class="post-actions">
+                <div class="post-actions">
 
-    <button onclick="darLike(this)">
-        ❤️ Like <span>0</span>
-    </button>
+                    <button onclick="darLike(this)">
+                        ❤️ Like <span style="display:none;">0</span>
+                    </button>
 
-    <button onclick="repostear(this)">
-        🔁 Repost <span>0</span>
-    </button>
+                    <button onclick="repostear(this)">
+                        🔁 Repost <span style="display:none;">0</span>
+                    </button>
 
-    <button onclick="editarPost(this)">
-        ✏️ Editar
-    </button>
-    <button onclick="eliminarPost(this)">
-        🗑️ Eliminar
-    </button>
-</div>
+                    <button class="btn-eliminar" onclick="eliminarPost(this)">🗑️ Eliminar</button>
+                </div>
             </article>
             <article class="post siguiendo">
 
@@ -376,23 +385,19 @@
                 </div>
 
                 <p>Impresionante ver el juego de la final de futbol 8 de la uiversidad</p>
-<div class="post-actions">
+                <div class="post-actions">
 
-    <button onclick="darLike(this)">
-        ❤️ Like <span>0</span>
-    </button>
+                    <button onclick="darLike(this)">
+                        ❤️ Like <span style="display:none;">0</span>
+                    </button>
 
-    <button onclick="repostear(this)">
-        🔁 Repost <span>0</span>
-    </button>
+                    <button onclick="repostear(this)">
+                        🔁 Repost <span style="display:none;">0</span>
+                    </button>
 
-    <button onclick="editarPost(this)">
-        ✏️ Editar
-    </button>
-    <button onclick="eliminarPost(this)">
-        🗑️ Eliminar
-    </button>
-</div>
+
+                    <button class="btn-eliminar" onclick="eliminarPost(this)">🗑️ Eliminar</button>
+                </div>
             </article>
             <article class="post siguiendo">
 
@@ -408,25 +413,25 @@
                 </div>
 
                 <p>invitados todos al evento de derecho, no falten.</p>
-                <img src="https://www.unilibre.edu.co/wp-content/uploads/2026/05/Congreso-internacional-de-Derecho-Full.png" alt="Post">
+                <img src="https://www.unilibre.edu.co/wp-content/uploads/2026/05/Congreso-internacional-de-Derecho-Full.png"
+                    alt="Post">
 
-             <div class="post-actions">
+                <div class="post-actions">
 
-    <button onclick="darLike(this)">
-        ❤️ Like <span>0</span>
-    </button>
+                    <div class="post-actions">
 
-    <button onclick="repostear(this)">
-        🔁 Repost <span>0</span>
-    </button>
+                        <button onclick="darLike(this)">
+                            ❤️ Like <span style="display:none;">0</span>
+                        </button>
 
-    <button onclick="editarPost(this)">
-        ✏️ Editar
-    </button>
-                 <button onclick="eliminarPost(this)">
-        🗑️ Eliminar
-    </button>
-</div>
+                        <button onclick="repostear(this)">
+                            🔁 Repost <span style="display:none;">0</span>
+                        </button>
+
+                        <button class="btn-eliminar" onclick="eliminarPost(this)">🗑️ Eliminar</button>
+
+
+                    </div>
             </article>
         </section>
 
@@ -434,110 +439,164 @@
 
     <script>
 
-function mostrarSeccion(tipo, boton){
+        function mostrarSeccion(tipo, boton) {
 
-    // Oculta todos los posts
-    let posts = document.querySelectorAll(".post");
+            // Oculta todos los posts
+            let posts = document.querySelectorAll(".post");
 
-    posts.forEach(post => {
-        post.style.display = "none";
-    });
+            posts.forEach(post => {
+                post.style.display = "none";
+            });
 
-    // Mostrar los posts de la categoría
-    let categoria = document.querySelectorAll("." + tipo);
+            // Mostrar los posts de la categoría
+            let categoria = document.querySelectorAll("." + tipo);
 
-    categoria.forEach(post => {
-        post.style.display = "block";
-    });
+            categoria.forEach(post => {
+                post.style.display = "block";
+            });
 
-    // Quitar active de botones
-    let botones = document.querySelectorAll(".filter-btn");
+            // Quitar active de botones
+            let botones = document.querySelectorAll(".filter-btn");
 
-    botones.forEach(btn => {
-        btn.classList.remove("active");
-    });
+            botones.forEach(btn => {
+                btn.classList.remove("active");
+            });
 
-    // Activar botón actual
-    boton.classList.add("active");
-}
-
-
-// LIKE
-function darLike(boton){
-
-    let contador = boton.querySelector("span");
-    let numero = parseInt(contador.textContent);
-
-    if(boton.classList.contains("liked")){
-
-        boton.classList.remove("liked");
-        contador.textContent = numero - 1;
-
-    }else{
-
-        boton.classList.add("liked");
-        contador.textContent = numero + 1;
-    }
-}
-
-// REPOST
-function repostear(boton){
-
-    let contador = boton.querySelector("span");
-    let numero = parseInt(contador.textContent);
-
-    if(boton.classList.contains("reposted")){
-
-        boton.classList.remove("reposted");
-        contador.textContent = numero - 1;
-
-    }else{
-
-        boton.classList.add("reposted");
-        contador.textContent = numero + 1;
-    }
-}
-function editarPost(boton){
-
-    // Obtener el post donde se dio clic
-    let post = boton.closest(".post");
-
-    // Buscar todos los párrafos
-    let parrafos = post.querySelectorAll("p");
-
-    // El contenido del post suele ser el segundo párrafo
-    if(parrafos.length > 1){
-
-        let contenido = parrafos[1];
-
-        let nuevoTexto = prompt(
-            "Editar publicación:",
-            contenido.textContent
-        );
-
-        if(nuevoTexto !== null && nuevoTexto.trim() !== ""){
-
-            contenido.textContent = nuevoTexto;
+            // Activar botón actual
+            boton.classList.add("active");
         }
-    }
-}
-        function eliminarPost(boton){
 
-    let confirmar = confirm(
-        "¿Seguro que deseas eliminar esta publicación?"
-    );
 
-    if(confirmar){
+        // LIKE
+        function darLike(boton) {
 
-        let post = boton.closest(".post");
+            let contador = boton.querySelector("span");
 
-        post.remove();
-    }
-}
-</script>
-   
+            let numero = parseInt(contador.textContent);
 
-    <script src="social-admin.js"></script>
+            if (boton.classList.contains("liked")) {
 
+                boton.classList.remove("liked");
+
+                contador.textContent = "0";
+
+                contador.style.display = "none";
+
+            } else {
+
+                boton.classList.add("liked");
+
+                contador.textContent = "1";
+
+                contador.style.display = "inline";
+            }
+        }
+
+        // REPOST
+        function repostear(boton) {
+
+            let contador = boton.querySelector("span");
+
+            let numero = parseInt(contador.textContent);
+
+            if (boton.classList.contains("reposted")) {
+
+                boton.classList.remove("reposted");
+
+                contador.textContent = "0";
+
+                contador.style.display = "none";
+
+            } else {
+
+                boton.classList.add("reposted");
+
+                contador.textContent = "1";
+
+                contador.style.display = "inline";
+            }
+        }
+        function editarPost(boton) {
+
+            // Obtener el post donde se dio clic
+            let post = boton.closest(".post");
+
+            // Buscar todos los párrafos
+            let parrafos = post.querySelectorAll("p");
+
+            // El contenido del post suele ser el segundo párrafo
+            if (parrafos.length > 1) {
+
+                let contenido = parrafos[1];
+
+                let nuevoTexto = prompt(
+                    "Editar publicación:",
+                    contenido.textContent
+                );
+
+                if (nuevoTexto !== null && nuevoTexto.trim() !== "") {
+
+                    contenido.textContent = nuevoTexto;
+                }
+            }
+        }
+        function eliminarPost(boton) {
+
+            let confirmar = confirm(
+                "¿Seguro que deseas eliminar esta publicación?"
+            );
+
+            if (confirmar) {
+
+                let post = boton.closest(".post");
+
+                post.remove();
+            }
+
+            
+        }
+
+        function publicarPost() {
+                let texto = document.getElementById("post-text").value;
+                let inputImagen = document.getElementById("image-upload");
+                let feed = document.getElementById("main-feed");
+
+                if (texto.trim() === "" && inputImagen.files.length === 0) {
+                    alert("Escribe algo o sube una imagen");
+                    return;
+                }
+
+                // Crear el contenedor del post
+                let nuevoPost = document.createElement("article");
+                nuevoPost.className = "post recientes active-post";
+
+                let imagenHTML = "";
+                if (inputImagen.files.length > 0) {
+                    let urlImagen = URL.createObjectURL(inputImagen.files[0]);
+                    imagenHTML = `<img src="${urlImagen}" alt="Post image" style="max-width: 100%;">`;
+                }
+
+                nuevoPost.innerHTML = `
+            <div class="post-header">
+                <div class="avatar">TU</div>
+                <div><strong>Usuario</strong><p>Hace un momento</p></div>
+            </div>
+            <p>${texto}</p>
+            ${imagenHTML}
+            <div class="post-actions">
+                <button onclick="darLike(this)">❤️ Like <span>0</span></button>
+                <button onclick="repostear(this)">🔁 Repost <span>0</span></button>
+                <button class="btn-editar" onclick="editarPost(this)">✏️ Editar</button>
+                <button class="btn-eliminar" onclick="eliminarPost(this)">🗑️ Eliminar</button>
+            </div>
+        `;
+
+                feed.prepend(nuevoPost);
+                document.getElementById("post-text").value = "";
+                inputImagen.value = "";
+            }
+    </script>
+    <script src="js/social.js"></script>
 </body>
+
 </html>
